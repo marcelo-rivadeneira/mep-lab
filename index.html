@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEP Lab | Macroecología, Evolución y Paleontología | Universidad de La Serena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A2540;
+  --teal: #1A6B7A;
+  --sand: #C9A87C;
+  --sand-light: #E8D5B5;
+  --off-white: #F8F6F2;
+  --text: #2C3E50;
+  --text-light: #5A6A7A;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Source Sans 3', system-ui, sans-serif; color: var(--text); background: var(--off-white); line-height: 1.7; }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; color: var(--navy); }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+header { position: fixed; top: 0; left: 0; right: 0; background: rgba(10, 37, 64, 0.92); backdrop-filter: blur(10px); z-index: 100; padding: 16px 0; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { color: white; font-size: 1.4rem; letter-spacing: 0.5px; }
+.logo span { color: var(--sand); }
+nav ul { display: flex; gap: 28px; list-style: none; }
+nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: var(--sand); }
+.hero { height: 100vh; min-height: 640px; background: linear-gradient(135deg, rgba(10,37,64,0.55) 0%, rgba(26,107,122,0.35) 100%), url('photos/Terreno 20 Agosto 2010_ 164.jpg') center/cover no-repeat; display: flex; align-items: center; color: white; }
+.hero-content { max-width: 720px; }
+.hero h1 { font-size: 3.5rem; line-height: 1.15; color: white; margin-bottom: 16px; font-weight: 700; }
+.hero .subtitle { font-size: 1.3rem; opacity: 0.95; margin-bottom: 12px; font-weight: 300; }
+.hero .affiliation { font-size: 1.05rem; opacity: 0.85; margin-bottom: 32px; border-left: 3px solid var(--sand); padding-left: 16px; }
+.btn { display: inline-block; background: var(--sand); color: var(--navy); padding: 14px 32px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: all 0.2s; margin-right: 12px; }
+.btn:hover { background: #d4b78a; transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 2px solid white; color: white; }
+.btn-outline:hover { background: white; color: var(--navy); }
+section { padding: 100px 0; }
+.section-title { text-align: center; font-size: 2.4rem; margin-bottom: 12px; }
+.section-subtitle { text-align: center; color: var(--text-light); max-width: 640px; margin: 0 auto 56px; font-size: 1.1rem; }
+.divider { width: 60px; height: 3px; background: var(--sand); margin: 20px auto 40px; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+.about-img { width: 100%; border-radius: 8px; box-shadow: 0 20px 40px rgba(10,37,64,0.12); object-fit: cover; height: 420px; }
+.about-text h3 { font-size: 1.8rem; margin-bottom: 20px; }
+.about-text p { margin-bottom: 16px; font-size: 1.05rem; }
+.research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.card { background: white; padding: 36px 28px; border-radius: 8px; box-shadow: 0 8px 30px rgba(10,37,64,0.06); transition: transform 0.25s, box-shadow 0.25s; border-top: 4px solid var(--teal); }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(10,37,64,0.1); }
+.card-icon { font-size: 2.2rem; margin-bottom: 16px; color: var(--teal); }
+.card h3 { font-size: 1.35rem; margin-bottom: 12px; }
+.card p { color: var(--text-light); font-size: 0.98rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 40px; }
+.gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; box-shadow: 0 6px 20px rgba(10,37,64,0.1); transition: transform 0.2s; }
+.gallery img:hover { transform: scale(1.02); }
+.pub-list { max-width: 860px; margin: 0 auto; }
+.pub-item { background: white; padding: 20px 28px; margin-bottom: 12px; border-radius: 6px; border-left: 4px solid var(--teal); transition: all 0.2s; }
+.pub-item:hover { border-left-color: var(--sand); }
+.pub-item a { color: var(--navy); text-decoration: none; font-weight: 500; }
+.pub-item a:hover { color: var(--teal); }
+.pub-meta { font-size: 0.88rem; color: var(--text-light); margin-top: 4px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.project-card { background: white; padding: 28px; border-radius: 8px; border: 1px solid #e8e4dc; }
+.project-card h4 { color: var(--teal); margin-bottom: 8px; font-size: 1.15rem; }
+.project-card .role { font-size: 0.85rem; color: var(--sand); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.team-card { text-align: center; max-width: 380px; margin: 0 auto; background: white; padding: 40px 32px; border-radius: 12px; box-shadow: 0 12px 40px rgba(10,37,64,0.08); }
+.team-card img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid var(--sand-light); }
+.team-card h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.team-card .position { color: var(--teal); font-weight: 500; margin-bottom: 12px; }
+.links { display: flex; justify-content: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.links a { color: var(--navy); font-size: 0.9rem; text-decoration: none; border-bottom: 1px solid transparent; }
+.links a:hover { border-bottom-color: var(--sand); }
+.contact { background: var(--navy); color: white; text-align: center; }
+.contact h2 { color: white; }
+.contact p { opacity: 0.85; max-width: 520px; margin: 0 auto 32px; }
+.contact-links a { color: var(--sand); text-decoration: none; margin: 0 12px; font-weight: 500; }
+.contact-links a:hover { text-decoration: underline; }
+footer { background: #071a2e; color: rgba(255,255,255,0.6); text-align: center; padding: 24px; font-size: 0.9rem; }
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.3rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  nav ul { display: none; }
+  section { padding: 70px 0; }
+  .about-img { height: 280px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">MEP <span>Lab</span></div>
+    <ul>
+      <li><a href="#sobre">Sobre el Lab</a></li>
+      <li><a href="#lineas">Líneas</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#publicaciones">Publicaciones</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Macroecología,<br>Evolución y Paleontología</h1>
+      <p class="subtitle">Reconstruyendo la historia de la biodiversidad para anticipar su futuro</p>
+      <p class="affiliation">Universidad de La Serena · Centro de Investigación de Frontera<br>Departamento de Biología, Facultad de Ciencias</p>
+      <a href="#lineas" class="btn">Explorar investigación</a>
+      <a href="https://scholar.google.com/citations?user=hZh94aEAAAAJ&hl=en" target="_blank" class="btn btn-outline">Google Scholar</a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="container">
+    <h2 class="section-title">El Laboratorio</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <img src="photos/Bateas 049.jpg" alt="Paisaje árido del norte de Chile" class="about-img">
+      <div class="about-text">
+        <h3>Integrando el tiempo profundo con el presente</h3>
+        <p>El Laboratorio de Macroecología, Evolución y Paleontología (MEP Lab) estudia los procesos históricos y evolutivos que han moldeado la biodiversidad marina y terrestre, con especial énfasis en el Sistema de la Corriente de Humboldt y las zonas áridas del norte de Chile.</p>
+        <p>Combinamos el registro fósil (desde el Neógeno hasta el Cuaternario), datos contemporáneos de distribución y abundancia, y herramientas cuantitativas —incluyendo modelos de nicho, redes ecológicas e inteligencia artificial— para comprender patrones macroecológicos y evaluar impactos antropogénicos.</p>
+        <p>Nuestra investigación aporta a la paleobiología de la conservación: usamos el pasado como línea base para anticipar cómo responderán los ecosistemas al cambio climático y a la presión humana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lineas" style="background: white;">
+  <div class="container">
+    <h2 class="section-title">Líneas de Investigación</h2>
+    <p class="section-subtitle">Enfoques integradores que conectan escalas espaciales y temporales</p>
+    <div class="divider"></div>
+    <div class="research-grid">
+      <div class="card">
+        <div class="card-icon">🐚</div>
+        <h3>Paleontología y Paleobiología</h3>
+        <p>Análisis del registro fósil de invertebrados y vertebrados marinos (moluscos, elasmobranquios, peces óseos) para reconstruir paleoambientes, dinámicas de diversificación y fidelidad vivo-muerto.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <h3>Macroecología y Biogeografía</h3>
+        <p>Patrones latitudinales y batimétricos de biodiversidad, reglas de ensamblaje, gradientes de riqueza y efectos de la historia geológica y oceanográfica sobre la distribución de especies.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>Evolución y Macroevolución</h3>
+        <p>Dinámicas de diversificación, selectividad de extinción, evolución de rasgos y procesos macroevolutivos que estructuran las biotas actuales del Pacífico sudeste.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Paleobiología de la Conservación</h3>
+        <p>Uso del registro fósil y ecológico histórico como línea base para evaluar impactos antropogénicos actuales y proyectar respuestas de la biodiversidad marina frente al cambio climático.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Inteligencia Artificial en Ecología</h3>
+        <p>Aplicación de machine learning, modelos de distribución de especies, visión por computadora y análisis de big data para predecir cambios en biodiversidad.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌊</div>
+        <h3>Ecosistemas Costeros del Humboldt</h3>
+        <p>Enfoque regional en la costa de Chile (Arica a Chiloé), incluyendo terrazas marinas, formaciones neógenas (Coquimbo, Bahía Inglesa) y sistemas socio-ecológicos áridos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="container">
+    <h2 class="section-title">Trabajo de Campo y Registro Fósil</h2>
+    <p class="section-subtitle">Imágenes de terreno y material paleontológico del norte de Chile</p>
+    <div class="divider"></div>
+    <div class="gallery">
+      <img src="photos/01_banco_de_ostras.jpg" alt="Banco de ostras fósiles">
+      <img src="photos/02_mandibula_raya.jpg" alt="Mandíbula de raya fósil">
+      <img src="photos/03_conglomerado_de_conchas.jpg" alt="Conglomerado de conchas">
+      <img src="photos/04_ostiones.jpg" alt="Ostiones y conchas">
+      <img src="photos/05_acantilado_culebron.jpg" alt="Acantilado en terreno">
+      <img src="photos/Bateas 052.jpg" alt="Paisaje de zona árida">
+    </div>
+  </div>
+</section>
+
+<section id="publicaciones" style="background: white;">
+  <div class="container">
+    <h2 class="section-title">Publicaciones Destacadas</h2>
+    <p class="section-subtitle">Selección de artículos. Lista completa en Google Scholar</p>
+    <div class="divider"></div>
+    <div class="pub-list">
+      <div class="pub-item">
+        <a href="https://doi.org/10.1038/s41558-026-02655-4" target="_blank">Seabird range contraction and dispersal under climate change</a>
+        <div class="pub-meta">Nature Climate Change (2026) · Avaria-Llautureo, Rivadeneira, Venditti, Luna-Jorquera</div>
+      </div>
+      <div class="pub-item">
+        <a href="https://doi.org/10.1038/s41467-023-43287-y" target="_blank">Deep-sea origin and depth colonization associated with phenotypic innovations in scleractinian corals</a>
+        <div class="pub-meta">Nature Communications (2023) · Campoy, Rivadeneira, Hernández, Meade, Venditti</div>
+      </div>
+      <div class="pub-item">
+        <a href="https://scholar.google.com/scholar?q=Historical+warming+consistently+decreased+size,+dispersal+and+speciation+rate+of+fish+Rivadeneira" target="_blank">Historical warming consistently decreased size, dispersal and speciation rate of fish</a>
+        <div class="pub-meta">Nature Climate Change (2021) · Avaria-Llautureo, Venditti, Rivadeneira et al.</div>
+      </div>
+      <div class="pub-item">
+        <a href="https://scholar.google.com/scholar?q=Emergence+of+social+complexity+among+coastal+hunter-gatherers+in+the+Atacama+Desert+Rivadeneira" target="_blank">Emergence of social complexity among coastal hunter-gatherers in the Atacama Desert of northern Chile</a>
+        <div class="pub-meta">PNAS (2012) · Marquet, Santoro, Latorre, Standen, Abades, Rivadeneira et al.</div>
+      </div>
+      <div class="pub-item">
+        <a href="https://scholar.google.com/scholar?q=EltonTraits+1.0+Rivadeneira" target="_blank">EltonTraits 1.0: Species-level foraging attributes of the world's birds and mammals</a>
+        <div class="pub-meta">Ecology (2014) · Wilman, Belmaker, Simpson, De La Rosa, Rivadeneira, Jetz</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 36px;">
+      <a href="https://scholar.google.com/citations?user=hZh94aEAAAAJ&hl=en" target="_blank" class="btn">Ver todas las publicaciones →</a>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="container">
+    <h2 class="section-title">Proyectos en Curso</h2>
+    <div class="divider"></div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="role">Investigador Responsable</div>
+        <h4>FONDECYT #1248225 (2025-2029)</h4>
+        <p>A near and deep-time conservation paleobiology approach to evaluate current and future anthropogenic-driven impacts on marine biodiversity.</p>
+      </div>
+      <div class="project-card">
+        <div class="role">Co-Investigador</div>
+        <h4>CICYT / GORE Tarapacá (2025-2027)</h4>
+        <p>Plataforma para la Gestión y Conservación de Socio-Ecosistemas Marinos Costeros.</p>
+      </div>
+      <div class="project-card">
+        <div class="role">Director Alterno</div>
+        <h4>ANID-R20F0008 CLAP (2021-2030)</h4>
+        <p>Research Program for Climate Action Planning.</p>
+      </div>
+      <div class="project-card">
+        <div class="role">Investigador Responsable</div>
+        <h4>Proyectos previos destacados</h4>
+        <p>FONDECYT 1200843 (redes paleobiogeográficas de bivalvos), INACH (extinción antártica), FIPA (catastros para SEIA), National Geographic, entre otros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" style="background: white;">
+  <div class="container">
+    <h2 class="section-title">Director</h2>
+    <div class="divider"></div>
+    <div class="team-card">
+      <img src="photos/Pic_Marcelo1.jpeg" alt="Dr. Marcelo M. Rivadeneira">
+      <h3>Dr. Marcelo M. Rivadeneira</h3>
+      <p class="position">Académico Investigador · Director MEP Lab</p>
+      <p>Biólogo Marino, Doctor en Ciencias Biológicas mención Ecología (PUC). Postdoctorado en UC San Diego. Más de 20 años investigando macroecología, biogeografía y paleobiología de conservación en la costa del Pacífico sudeste.</p>
+      <div class="links">
+        <a href="https://scholar.google.com/citations?user=hZh94aEAAAAJ&hl=en" target="_blank">Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-1681-416X" target="_blank">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Marcelo-Rivadeneira-2" target="_blank">ResearchGate</a>
+        <a href="https://www.linkedin.com/in/marcelo-m-rivadeneira/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:40px; color:var(--text-light);">El laboratorio forma estudiantes de pregrado, magíster y doctorado en ecología, paleontología y biología marina.</p>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="container">
+    <h2 class="section-title">Contacto y Colaboraciones</h2>
+    <p>¿Interesado en colaborar, realizar una tesis o pasantía en el MEP Lab? Escríbenos.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/marcelo-m-rivadeneira/" target="_blank">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=hZh94aEAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://orcid.org/0000-0002-1681-416X" target="_blank">ORCID</a>
+    </div>
+    <p style="margin-top:24px; font-size:0.95rem;">Departamento de Biología · Facultad de Ciencias<br>Universidad de La Serena · La Serena, Chile</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 MEP Lab · Universidad de La Serena
+  </div>
+</footer>
+
+</body>
+</html>
